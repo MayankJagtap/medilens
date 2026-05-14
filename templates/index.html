@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediLens - Decode Your Medical Reports</title>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <!-- CSS link -->
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+<!-- SHARED NAV -->
+<nav id="main-nav">
+  <div class="logo" onclick="go('home')">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M6.34 6.34L3.52 3.52M20.48 20.48l-2.83-2.83M2 12h4M18 12h4M6.34 17.66L3.52 20.48M20.48 3.52l-2.83 2.83" stroke-linecap="round"/></svg></div>
+    <span class="logo-text">Medi<span>Lens</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="navScroll('features')">Features</a></li>
+    <li><a onclick="navScroll('hiw')">How It Works</a></li>
+    <li><a onclick="navScroll('about')">About Us</a></li>
+    <li><a onclick="navScroll('contact')">Contact</a></li>
+    <li><a onclick="go('login')" class="nav-cta">Sign In / Register</a></li>
+  </ul>
+</nav>
+
+<!-- ======= HOME PAGE ======= -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-pill"><div class="blink"></div> AI-Powered · OCR Enabled · MongoDB Backed</div>
+      <h1 class="hero-h">Decode Your <em>Medical Reports</em> with Precision</h1>
+      <p class="hero-desc">MediLense uses advanced OCR and clinical AI to scan your CBC, LFT, KFT, thyroid, and 120+ lab panels — giving you clear, actionable insights in seconds.</p>
+      <div class="hero-btns">
+        <button class="btn-p" onclick="go('login')">Analyze My Report →</button>
+        <button class="btn-o" onclick="navScroll('hiw')">See How It Works</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="n">50K+</div><div class="l">Reports Analyzed</div></div>
+        <div class="stat"><div class="n">98.6%</div><div class="l">OCR Accuracy</div></div>
+        <div class="stat"><div class="n">120+</div><div class="l">Biomarkers</div></div>
+        <div class="stat"><div class="n">4.9★</div><div class="l">User Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hc-top">
+          <div class="hc-av"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div>
+          <div><div class="hc-name">CBC Analysis</div><div class="hc-sub">Scanned moments ago</div></div>
+        </div>
+        <div class="rrow"><span class="rl">Hemoglobin</span><span class="rv ok">14.2 g/dL</span><span class="rb ok">Normal</span></div>
+        <div class="rrow"><span class="rl">WBC Count</span><span class="rv hi">11.5 K/µL</span><span class="rb hi">High</span></div>
+        <div class="rrow"><span class="rl">Platelets</span><span class="rv ok">245 K/µL</span><span class="rb ok">Normal</span></div>
+        <div class="rrow"><span class="rl">RBC</span><span class="rv lo">3.8 M/µL</span><span class="rb lo">Low</span></div>
+        <div class="rrow"><span class="rl">Hematocrit</span><span class="rv ok">42%</span><span class="rb ok">Normal</span></div>
+        <div class="rrow"><span class="rl">MCV</span><span class="rv lo">76 fL</span><span class="rb lo">Low</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="feat-bg" id="features">
+    <div class="sec-tag">Core Capabilities</div>
+    <div class="sec-h">Everything You Need to Understand Your Health</div>
+    <div class="feat-grid">
+      <div class="fcard"><div class="fi b"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><div class="ft">OCR Report Scanning</div><div class="fd">Upload any lab report image or PDF. Our AI extracts all values with 98.6% accuracy, even from low-quality photos.</div></div>
+      <div class="fcard"><div class="fi g"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="ft">Instant AI Analysis</div><div class="fd">Get real-time interpretation of CBC, LFT, KFT, lipid panels, thyroid, HbA1c, and 120+ biomarkers with clinical ranges.</div></div>
+      <div class="fcard"><div class="fi v"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="ft">Trend Tracking</div><div class="fd">Monitor your health biomarkers over months with interactive charts showing changes across all your report dates.</div></div>
+      <div class="fcard"><div class="fi b"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="ft">HIPAA-Grade Privacy</div><div class="fd">All reports are AES-256 encrypted. Your health data is never shared with third parties or sold to advertisers.</div></div>
+      <div class="fcard"><div class="fi g"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div class="ft">Doctor Sharing</div><div class="fd">Generate PDF summaries with highlighted abnormal values to share directly with your physician via email or secure link.</div></div>
+      <div class="fcard"><div class="fi v"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="ft">Plain Language Insights</div><div class="fd">Complex medical jargon translated into clear, simple explanations with personalised health recommendations.</div></div>
+      <div class="fcard"><div class="fi b"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="ft">Report History & Vault</div><div class="fd">All your past reports securely stored in your personal MongoDB-backed health vault, accessible anytime from any device.</div></div>
+      <div class="fcard"><div class="fi g"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="ft">Multi-Lab Support</div><div class="fd">Works with Thyrocare, SRL, AIIMS, Dr. Lal PathLabs, Metropolis, and 500+ Indian and international labs.</div></div>
+      <div class="fcard"><div class="fi v"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M8 12h8M12 8v8"/></svg></div><div class="ft">Mobile OTP Authentication</div><div class="fd">Secure one-tap login with 6-digit OTP sent to your verified mobile number — no password needed, ever.</div></div>
+    </div>
+  </section>
+
+  <section class="hiw-bg" id="hiw">
+    <div class="sec-tag">Simple Process</div>
+    <div class="sec-h">Analyze Your Report in 4 Simple Steps</div>
+    <div class="steps">
+      <div class="step-c"><div class="step-n">01</div><div class="step-t">Create Account</div><div class="step-d">Register with your name, age, mobile, blood group, and health profile for personalized analysis.</div></div>
+      <div class="step-c"><div class="step-n">02</div><div class="step-t">Verify Mobile OTP</div><div class="step-d">A 6-digit OTP is sent to your registered number. Enter it to securely verify your identity.</div></div>
+      <div class="step-c"><div class="step-n">03</div><div class="step-t">Upload Report</div><div class="step-d">Take a photo or upload a PDF of your lab report. Our OCR engine scans every value instantly.</div></div>
+      <div class="step-c"><div class="step-n">04</div><div class="step-t">Get AI Insights</div><div class="step-d">Receive color-coded results, plain-language explanations, and personalized health observations.</div></div>
+    </div>
+  </section>
+  <section class="about-bg" id="about">
+    <div class="about-grid">
+      <div class="about-vis">
+        <div class="dna-wrap"><canvas id="dnaC" style="width:100%;height:220px"></canvas></div>
+        <div class="ab-grid">
+          <div class="ab-box"><div class="ab-num">2021</div><div class="ab-lbl">Founded</div></div>
+          <div class="ab-box"><div class="ab-num">50K+</div><div class="ab-lbl">Users</div></div>
+          <div class="ab-box"><div class="ab-num">500+</div><div class="ab-lbl">Labs Supported</div></div>
+          <div class="ab-box"><div class="ab-num">4.9★</div><div class="ab-lbl">App Rating</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-tag">About MediLense</div>
+        <div class="sec-h" style="max-width:100%">Bridging Medical Data and Patient Understanding</div>
+        <p style="font-size:0.9rem;color:var(--TM);line-height:1.72;margin-bottom:0.9rem">MediLense was founded with a simple belief: every person deserves to understand their own health data. Too often, patients receive cryptic lab reports filled with abbreviations they cannot interpret.</p>
+        <p style="font-size:0.9rem;color:var(--TM);line-height:1.72;margin-bottom:0.9rem">Our team of clinicians, AI researchers, and health-tech engineers built MediLense to bring clarity, confidence, and control back to patients across India and beyond.</p>
+        <ul class="apts">
+          <li><div class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Supports CBC, LFT, KFT, Thyroid, Lipid, HbA1c, Vitamin panels & more</li>
+          <li><div class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>HIPAA compliant & DISHA certified — built for Indian health data regulations</li>
+          <li><div class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>MongoDB Atlas-powered backend with real-time sync across all devices</li>
+          <li><div class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Available in English, Hindi, Tamil, Telugu, Kannada & 4 more Indian languages</li>
+          <li><div class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>REST API with Node.js + Express backend — open for clinic integrations</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="feat-bg" id="contact">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
+      <div>
+        <div class="sec-tag">Get in Touch</div>
+        <div class="sec-h">Contact Us</div>
+        <p class="sec-d" style="margin-bottom:1.5rem">Have questions? Our health-tech team is available 7 days a week to help you get the most from MediLense.</p>
+        <div style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:var(--TM)">
+          <div style="width:36px;height:36px;background:#fff;border-radius:9px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--P)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          support@medilense.in
+        </div>
+      </div>
+      
+      <div style="background:#fff;border-radius:14px;padding:1.8rem;border:1.5px solid var(--border)">
+   <form id="queryForm">
+    <div style="display:grid;gap:0.9rem">
+        <!-- Success/Error Message display karne ke liye ye div zaroori hai -->
+        <div id="formResponse" style="display:none; padding:10px; border-radius:8px; font-size:0.85rem; font-weight:600; text-align:center;"></div>
+
+        <div class="fg2">
+            <label>Your Name</label>
+            <input type="text" name="name" id="userName" placeholder="Full name" required>
+        </div>
+        <div class="fg2">
+            <label>Email</label>
+            <input type="email" name="email" id="userEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="fg2">
+            <label>Subject</label>
+            <select name="subject" id="userSubject">
+                <option>General Inquiry</option>
+                <option>Technical Support</option>
+                <option>Clinic Integration</option>
+            </select>
+        </div>
+        <div class="fg2">
+            <label>Message</label>
+            <textarea name="message" id="userMessage" placeholder="How can we help you?" style="height:72px; width:100%; padding:0.68rem 0.9rem; border:1.5px solid var(--border); border-radius:9px; font-family:inherit; outline:none;" required></textarea>
+        </div>
+        <button type="submit" class="btn-p" id="submitBtn">Send Message</button>
+    </div>
+</form>
+</div>
+    </div>
+  </section>
+
+  <div class="cta-s">
+    <div style="font-size:0.72rem;font-weight:800;letter-spacing:1.8px;color:rgba(255,255,255,0.6);margin-bottom:0.7rem;text-transform:uppercase">Get Started Free</div>
+    <h2>Your Health Clarity Starts Today</h2>
+    <p>No credit card required. Analyze your first report in under 2 minutes.</p>
+    <button class="btn-w" onclick="go('login')">Analyze My Report Now →</button>
+  </div>
+
+  <footer>
+    <div class="fg">
+      <div class="fbr">
+        <div class="logo-text" style="color:#fff">Medi<span style="color:#5abadc">Lense</span></div>
+        <p>AI-powered medical report analysis platform helping patients understand their health data with clarity and confidence.</p>
+      </div>
+      <div class="fc"><h4>Product</h4><a>Features</a><a>How It Works</a><a>API Docs</a><a>Changelog</a></div>
+      <div class="fc"><h4>Company</h4><a>About Us</a><a>Blog</a><a>Careers</a><a>Press Kit</a></div>
+      <div class="fc"><h4>Support</h4><a>Help Center</a><a>Privacy Policy</a><a>Terms of Service</a><a>Contact</a></div>
+    </div>
+    <div class="fb">
+      <div class="fc2">© 2025 MediLense. All rights reserved.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======= LOGIN PAGE ======= -->
+<div class="page" id="page-login">
+  <div class="login-page-bg">
+    <div class="login-wrap">
+      <div class="login-vis">
+        <div class="vis-title">Your Blood, Decoded</div>
+        <div class="vis-sub">Understanding what flows through your veins — empowering you with clarity</div>
+        <div class="cells-g">
+          <div class="cell r" style="animation-delay:0s"></div>
+          <div class="cell b" style="animation-delay:0.35s"></div>
+          <div class="cell r" style="animation-delay:0.7s"></div>
+          <div class="cell y" style="animation-delay:1.05s"></div>
+          <div class="cell b" style="animation-delay:0.18s"></div>
+          <div class="cell r" style="animation-delay:0.55s"></div>
+          <div class="cell y" style="animation-delay:0.9s"></div>
+          <div class="cell b" style="animation-delay:1.25s"></div>
+        </div>
+        <div class="clbls">
+          <div class="clbl"><div class="dot r"></div>Red Blood Cells</div>
+          <div class="clbl"><div class="dot b"></div>White Blood Cells</div>
+          <div class="clbl"><div class="dot y"></div>Platelets</div>
+        </div>
+        <div class="hemo-card">
+          <div class="hemo-lbl">Live Hemogram Reference</div>
+          <div class="hbar-row"><div class="hbl">Hemoglobin</div><div class="hbw"><div class="hbf" style="width:72%"></div></div><div class="hbv">14.2 g/dL</div></div>
+          <div class="hbar-row"><div class="hbl">Hematocrit</div><div class="hbw"><div class="hbf" style="width:84%"></div></div><div class="hbv">42%</div></div>
+          <div class="hbar-row"><div class="hbl">MCV</div><div class="hbw"><div class="hbf" style="width:58%;background:#b56000"></div></div><div class="hbv">76 fL</div></div>
+          <div class="hbar-row"><div class="hbl">MCHC</div><div class="hbw"><div class="hbf" style="width:88%"></div></div><div class="hbv">33.5 g/dL</div></div>
+          <div class="hbar-row"><div class="hbl">Platelets</div><div class="hbw"><div class="hbf" style="width:65%"></div></div><div class="hbv">245 K/µL</div></div>
+        </div>
+      </div>
+
+      <div class="login-form-side">
+        <div class="lbox">
+          <div class="lbox-logo" onclick="go('home')">
+            <div class="logo-icon" style="width:30px;height:30px;border-radius:7px"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 2v4M12 18v4M6.34 6.34L3.52 3.52M20.48 20.48l-2.83-2.83M2 12h4M18 12h4M6.34 17.66L3.52 20.48M20.48 3.52l-2.83 2.83" stroke="white" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></div>
+            <span class="logo-text" style="font-size:1.05rem">Medi<span>Lense</span></span>
+          </div>
+          <h2 id="lt">Welcome back</h2>
+          <p class="lsub" id="ls">Sign in to your health dashboard</p>
+          <div id="lmsg" class="msg"></div>
+
+          <div class="tabs2">
+            <div class="tab2 on" onclick="swTab('in')">Sign In</div>
+            <div class="tab2" onclick="swTab('up')">Register</div>
+          </div>
+
+          <!-- SIGN IN -->
+          <div id="form-in">
+            <div class="atabs">
+              <div class="atab on" onclick="swAuth('pw')" id="aPw">Password</div>
+              <div class="atab" onclick="swAuth('otp')" id="aOtp">Mobile OTP</div>
+            </div>
+
+            <div id="authPw">
+              <div class="fg2"><label>Email Address</label><input type="email" placeholder="you@example.com" id="lEmail"></div>
+              <div class="fg2"><label>Password</label><input type="password" placeholder="Your password" id="lPass"></div>
+              <div style="text-align:right;margin-bottom:0.8rem"><a style="font-size:0.77rem;color:var(--P);cursor:pointer;font-weight:700">Forgot password?</a></div>
+              <button class="btn-full" onclick="doLogin()">Sign In to MediLense</button>
+            </div>
+
+            <div id="authOtp" style="display:none">
+              <div class="fg2"><label>Mobile Number</label>
+                <div class="otp-send-row">
+                  <input type="tel" placeholder="+91 98765 43210" id="lPhone">
+                  <button class="btn-otp" onclick="sendOtp('login')">Send OTP</button>
+                </div>
+              </div>
+              <div id="otpBoxWrap" style="display:none">
+                <div class="fg2"><label>Enter 6-digit OTP</label>
+                  <div class="otp-boxes">
+                    <input class="ob" maxlength="1" id="lo0" oninput="onext(this,0,'lo')">
+                    <input class="ob" maxlength="1" id="lo1" oninput="onext(this,1,'lo')">
+                    <input class="ob" maxlength="1" id="lo2" oninput="onext(this,2,'lo')">
+                    <input class="ob" maxlength="1" id="lo3" oninput="onext(this,3,'lo')">
+                    <input class="ob" maxlength="1" id="lo4" oninput="onext(this,4,'lo')">
+                    <input class="ob" maxlength="1" id="lo5" oninput="onext(this,5,'lo')">
+                  </div>
+                  <div class="otp-hint" id="lOtpHint"></div>
+                </div>
+              </div>
+              <button class="btn-full" onclick="doOtpLogin()">Continue with OTP</button>
+            </div>
+
+            <div class="divl">or continue with</div>
+            <div class="soc-row">
+              <button class="soc-btn" onclick="socLogin('Google')"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google</button>
+              <button class="soc-btn" onclick="socLogin('Apple')"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--T)"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>Apple</button>
+              <button class="soc-btn" onclick="socLogin('Phone')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--P)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.66A2 2 0 012 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.08 6.08l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>Phone</button>
+            </div>
+            <div class="link-t">No account? <a onclick="swTab('up')">Register free →</a></div>
+          </div>
+
+          <!-- REGISTER -->
+          <div id="form-up" style="display:none">
+            <div class="row2">
+              <div class="fg2"><label>Full Name *</label><input type="text" placeholder="Your full name" id="rName"></div>
+              <div class="fg2"><label>Age *</label><input type="number" placeholder="e.g. 28" id="rAge" min="1" max="120"></div>
+            </div>
+            <div class="fg2"><label>Email Address *</label><input type="email" placeholder="you@example.com" id="rEmail"></div>
+            <div class="fg2"><label>Mobile Number *</label>
+              <div class="otp-send-row">
+                <input type="tel" placeholder="+91 98765 43210" id="rPhone">
+                <button class="btn-otp" onclick="sendOtp('reg')">Verify</button>
+              </div>
+            </div>
+            <div id="regOtpWrap" style="display:none">
+              <div class="fg2"><label>Enter OTP sent to your mobile</label>
+                <div class="otp-boxes">
+                  <input class="ob" maxlength="1" id="ro0" oninput="onext(this,0,'ro')">
+                  <input class="ob" maxlength="1" id="ro1" oninput="onext(this,1,'ro')">
+                  <input class="ob" maxlength="1" id="ro2" oninput="onext(this,2,'ro')">
+                  <input class="ob" maxlength="1" id="ro3" oninput="onext(this,3,'ro')">
+                  <input class="ob" maxlength="1" id="ro4" oninput="onext(this,4,'ro')">
+                  <input class="ob" maxlength="1" id="ro5" oninput="onext(this,5,'ro')">
+                </div>
+                <div class="otp-hint" id="rOtpHint"></div>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="fg2"><label>Country *</label>
+                <select id="rCountry">
+                  <option value="">Select country</option>
+                  <option value="IN" selected>India</option>
+                  <option value="US">United States</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="AE">UAE</option>
+                  <option value="SG">Singapore</option>
+                  <option value="AU">Australia</option>
+                  <option value="CA">Canada</option>
+                  <option value="DE">Germany</option>
+                </select>
+              </div>
+              <div class="fg2"><label>Height</label><input type="text" placeholder="e.g. 170 cm" id="rHeight"></div>
+            </div>
+            <div class="row2">
+              <div class="fg2"><label>Weight</label><input type="text" placeholder="e.g. 70 kg" id="rWeight"></div>
+              <div class="fg2"><label>Gender</label>
+                <select id="rGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="fg2"><label>Blood Group *</label>
+                <select id="rBlood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+              </div>
+              <div class="fg2"><label>Diabetic?</label>
+                <select id="rDiabetes"><option value="no">No</option><option value="type1">Type 1</option><option value="type2">Type 2</option><option value="pre">Pre-Diabetic</option><option value="gest">Gestational</option></select>
+              </div>
+            </div>
+            <div class="fg2"><label>Existing Conditions</label>
+              <select id="rConditions"><option value="">None / Not specified</option><option>Hypertension</option><option>Thyroid disorder</option><option>Anemia</option><option>Heart disease</option><option>Kidney disease</option><option>Liver disorder</option><option>Asthma / COPD</option><option>Other</option></select>
+            </div>
+            <div class="fg2"><label>Create Password *</label><input type="password" placeholder="Min. 8 characters" id="rPass"></div>
+            <div style="font-size:0.73rem;color:var(--TL);margin-bottom:0.9rem;line-height:1.6">By registering you agree to our <a style="color:var(--P);cursor:pointer">Terms</a> and <a style="color:var(--P);cursor:pointer">Privacy Policy</a>. Your data is encrypted and never sold.</div>
+            <button class="btn-full" onclick="doRegister()">Create My Health Account →</button>
+            <div class="link-t">Already registered? <a onclick="swTab('in')">Sign in</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= DASHBOARD ======= -->
+<div class="page" id="page-dashboard">
+  <div class="dash-pg">
+    <div class="dash-body">
+      <aside class="sidebar">
+        <ul class="smenu">
+          <li><a class="on" onclick="dv('overview')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a></li>
+          <li><a onclick="dv('analyze')"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Analyze Report</a></li>
+          <li><a onclick="dv('history')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Report History</a></li>
+          <li><a onclick="dv('profile')"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile</a></li>
+          <li><a onclick="dv('backend')"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>DB & Backend</a></li>
+          <li><a onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</a></li>
+        </ul>
+      </aside>
+      <main class="dcont">
+        <div class="dh">
+          <div><h2>Health Dashboard</h2><div class="grt" id="dGrt">Welcome! Here's your health overview.</div></div>
+          <button class="btn-p" onclick="dv('analyze')">+ Upload New Report</button>
+        </div>
+        <div class="metrics">
+          <div class="mcard"><div class="mi b"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mv">12</div><div class="ml">Reports Analyzed</div></div>
+          <div class="mcard"><div class="mi g"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="mv">8</div><div class="ml">Normal Results</div></div>
+          <div class="mcard"><div class="mi o"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg></div><div class="mv">3</div><div class="ml">Flagged Values</div></div>
+          <div class="mcard"><div class="mi v"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="mv">4.2</div><div class="ml">Months Tracked</div></div>
+        </div>
+
+        <div id="dv-overview">
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.2rem">
+            <div class="rp">
+              <div class="rph"><h3>Latest Report — CBC Panel</h3><span class="sbg w">3 Abnormal</span></div>
+              <table class="rtbl">
+                <thead><tr><th>Parameter</th><th>Value</th><th>Reference</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Hemoglobin</td><td>14.2 g/dL</td><td>13.0–17.0</td><td><span class="tag n">Normal</span></td></tr>
+                  <tr><td>RBC Count</td><td>3.8 M/µL</td><td>4.5–5.5</td><td><span class="tag l">Low</span></td></tr>
+                  <tr><td>WBC Count</td><td>11.5 K/µL</td><td>4.0–11.0</td><td><span class="tag h">High</span></td></tr>
+                  <tr><td>Platelets</td><td>245 K/µL</td><td>150–400</td><td><span class="tag n">Normal</span></td></tr>
+                  <tr><td>MCV</td><td>76 fL</td><td>80–100</td><td><span class="tag l">Low</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="pbar-sec" style="padding:1.2rem">
+                <div style="font-weight:800;font-size:0.88rem;color:var(--T);margin-bottom:1rem">Visual Ranges</div>
+                <div class="pb-r"><div class="pb-l"><span>Hemoglobin</span><span>14.2</span></div><div class="pb"><div class="pbf" style="width:72%"></div></div></div>
+                <div class="pb-r"><div class="pb-l"><span>WBC</span><span style="color:#b56000">11.5 ↑</span></div><div class="pb"><div class="pbf w" style="width:90%"></div></div></div>
+                <div class="pb-r"><div class="pb-l"><span>RBC</span><span style="color:var(--danger)">3.8 ↓</span></div><div class="pb"><div class="pbf d" style="width:38%"></div></div></div>
+                <div class="pb-r"><div class="pb-l"><span>Platelets</span><span>245</span></div><div class="pb"><div class="pbf" style="width:65%"></div></div></div>
+              </div>
+              <div class="aib" style="margin-top:0.9rem">
+                <h4><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>AI Insights</h4>
+                <p>Elevated WBC may indicate infection. Low RBC + MCV suggests possible microcytic anemia. Consult physician for iron studies and CBC retest in 2–4 weeks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="dv-analyze" style="display:none">
+
+    <!-- Upload Zone -->
+    <div class="upz" id="dropZ">
+        <input type="file" id="reportFile" accept="image/*,.pdf">
+
+        <div class="ui">
+            <svg viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+        </div>
+
+        <h3>Upload Medical Report</h3>
+        <p>
+            Drag & drop or select blood report / PDF for OCR scanning<br>
+            <span style="font-size:0.75rem;opacity:0.7;display:block;margin-top:4px;">
+                JPG, PNG, PDF · Max 10MB
+            </span>
+        </p>
+
+        <button class="btn-p" onclick="uploadReport()">Analyze My Report</button>
+    </div>
+
+    <!-- OCR Processing -->
+    <div class="scan-st" id="scanSt" style="display:none">
+        <div class="spin"></div>
+        <h3 style="font-size:1rem;font-weight:800;">OCR Scanning in Progress...</h3>
+        <p>Extracting biomarkers, values, and abnormalities...</p>
+    </div>
+
+    <!-- Results -->
+    <div id="resView" style="display:none">
+
+        <div class="rp">
+            <div class="rph">
+                <h3>AI Medical Report Analysis</h3>
+                <span class="sbg w">Live OCR Results</span>
+            </div>
+
+            <table class="rtbl">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Value</th>
+                        <th>Unit</th>
+                        <th>Reference</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="analysisResults"></tbody>
+            </table>
+        </div>
+</div>
+
+        <div id="dv-history" style="display:none">
+          <div class="rp"><div class="rph"><h3>Report History</h3><span class="sbg ok">12 Reports</span></div>
+          <table class="rtbl"><thead><tr><th>Date</th><th>Report Type</th><th>Lab</th><th>Flagged</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>12 Jan 2025</td><td>CBC Complete</td><td>Thyrocare</td><td><span class="tag l">3 values</span></td><td><a style="color:var(--P);cursor:pointer;font-weight:700;font-size:0.8rem" onclick="dv('analyze');showRes()">View →</a></td></tr>
+            <tr><td>05 Dec 2024</td><td>Thyroid Panel</td><td>SRL Diagnostics</td><td><span class="tag n">All normal</span></td><td><a style="color:var(--P);cursor:pointer;font-weight:700;font-size:0.8rem">View →</a></td></tr>
+            <tr><td>22 Oct 2024</td><td>Lipid Profile</td><td>Metropolis</td><td><span class="tag h">1 value</span></td><td><a style="color:var(--P);cursor:pointer;font-weight:700;font-size:0.8rem">View →</a></td></tr>
+            <tr><td>10 Sep 2024</td><td>KFT Panel</td><td>Dr. Lal PathLabs</td><td><span class="tag n">All normal</span></td><td><a style="color:var(--P);cursor:pointer;font-weight:700;font-size:0.8rem">View →</a></td></tr>
+            <tr><td>18 Aug 2024</td><td>HbA1c + Glucose</td><td>Thyrocare</td><td><span class="tag l">1 value</span></td><td><a style="color:var(--P);cursor:pointer;font-weight:700;font-size:0.8rem">View →</a></td></tr>
+          </tbody></table></div>
+        </div>
+
+        <div id="dv-profile" style="display:none">
+          <div class="profile-card">
+            <div class="pc-top">
+              <div class="pc-av" id="pcAv">?</div>
+              <div class="pc-info"><h3 id="pcName">—</h3><p id="pcEmail">—</p></div>
+            </div>
+            <div class="pc-grid">
+              <div class="pc-item"><div class="pc-l">Age</div><div class="pc-v" id="pcAge">—</div></div>
+              <div class="pc-item"><div class="pc-l">Blood Group</div><div class="pc-v" id="pcBlood">—</div></div>
+              <div class="pc-item"><div class="pc-l">Country</div><div class="pc-v" id="pcCountry">—</div></div>
+              <div class="pc-item"><div class="pc-l">Height</div><div class="pc-v" id="pcHeight">—</div></div>
+              <div class="pc-item"><div class="pc-l">Weight</div><div class="pc-v" id="pcWeight">—</div></div>
+              <div class="pc-item"><div class="pc-l">Diabetes</div><div class="pc-v" id="pcDiabetes">—</div></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.9rem"><button class="btn-p">Edit Profile</button><button class="btn-o">Change Password</button></div>
+        </div>
+
+        <div id="dv-backend" style="display:none">
+          <div class="rp" style="margin-bottom:1rem">
+            <div class="rph"><h3>Backend Architecture</h3><span class="sbg ok">All Systems Online</span></div>
+            <div style="padding:1.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:0.9rem">
+              <div style="background:var(--bg2);border-radius:10px;padding:0.9rem;border:1.5px solid var(--border);text-align:center"><div style="font-size:0.7rem;font-weight:800;color:var(--TL);margin-bottom:4px">FRONTEND</div><div style="font-size:0.85rem;font-weight:800;color:var(--T)">React.js</div></div>
+              <div style="background:var(--bg2);border-radius:10px;padding:0.9rem;border:1.5px solid var(--border);text-align:center"><div style="font-size:0.7rem;font-weight:800;color:var(--TL);margin-bottom:4px">BACKEND</div><div style="font-size:0.85rem;font-weight:800;color:var(--T)">Node.js + Express</div></div>
+              <div style="background:var(--bg2);border-radius:10px;padding:0.9rem;border:1.5px solid var(--border);text-align:center"><div style="font-size:0.7rem;font-weight:800;color:var(--TL);margin-bottom:4px">DATABASE</div><div style="font-size:0.85rem;font-weight:800;color:var(--T)">MongoDB Atlas</div></div>
+              <div style="background:var(--bg2);border-radius:10px;padding:0.9rem;border:1.5px solid var(--border);text-align:center"><div style="font-size:0.7rem;font-weight:800;color:var(--TL);margin-bottom:4px">OCR ENGINE</div><div style="font-size:0.85rem;font-weight:800;color:var(--T)">Tesseract.js</div></div>
+            </div>
+          </div>
+          <div class="db-info">
+            <h4><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>MongoDB Atlas — Database Schema</h4>
+            <div class="db-schema">
+              <div class="schema-c"><div class="schema-t">users collection</div><div class="schema-f">_id: <span>ObjectId</span><br>name: <span>String</span><br>email: <span>String</span><br>phone: <span>String</span><br>age: <span>Number</span><br>bloodGroup: <span>String</span><br>country: <span>String</span><br>height: <span>String</span><br>weight: <span>String</span><br>diabetes: <span>String</span><br>conditions: <span>String</span><br>passwordHash: <span>String</span><br>otpSecret: <span>String</span><br>createdAt: <span>Date</span></div></div>
+              <div class="schema-c"><div class="schema-t">reports collection</div><div class="schema-f">_id: <span>ObjectId</span><br>userId: <span>ObjectId ref</span><br>reportType: <span>String</span><br>labName: <span>String</span><br>reportDate: <span>Date</span><br>ocrRawText: <span>String</span><br>extractedValues: <span>[Object]</span><br>abnormalCount: <span>Number</span><br>aiInsights: <span>String</span><br>pdfPath: <span>String</span><br>createdAt: <span>Date</span></div></div>
+              <div class="schema-c"><div class="schema-t">biomarkers collection</div><div class="schema-f">_id: <span>ObjectId</span><br>name: <span>String</span><br>unit: <span>String</span><br>refMin: <span>Number</span><br>refMax: <span>Number</span><br>gender: <span>String</span><br>category: <span>String</span><br>description: <span>String</span></div></div>
+              <div class="schema-c"><div class="schema-t">otpSessions collection</div><div class="schema-f">_id: <span>ObjectId</span><br>phone: <span>String</span><br>otp: <span>String (hashed)</span><br>expiresAt: <span>Date (TTL)</span><br>verified: <span>Boolean</span><br>attempts: <span>Number</span></div></div>
+            </div>
+            <div class="conn-status"><div class="conn-dot"></div>Connected to MongoDB Atlas — Cluster: medilense-prod-cluster</div>
+            <div class="api-row"><span class="api-method">POST</span> /api/auth/send-otp &nbsp;·&nbsp; <span class="api-method">POST</span> /api/auth/verify-otp &nbsp;·&nbsp; <span class="api-method">POST</span> /api/auth/login</div>
+            <div class="api-row"><span class="api-method">POST</span> /api/reports/upload &nbsp;·&nbsp; <span class="api-method">GET</span> /api/reports/:userId &nbsp;·&nbsp; <span class="api-method">GET</span> /api/reports/:id/analysis</div>
+            <div class="api-row"><span class="api-method">GET</span> /api/users/:id/profile &nbsp;·&nbsp; <span class="api-method">PUT</span> /api/users/:id &nbsp;·&nbsp; <span class="api-method">DELETE</span> /api/users/:id</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts link -->
+<script src="../static/script.js"></script>
+</body>
+</html>
